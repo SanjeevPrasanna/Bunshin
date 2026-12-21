@@ -1,0 +1,24 @@
+{
+  "trials": [
+    {
+      "branch": "shell",
+      "cpu_us": 1040404,
+      "wall_us": 1252949,
+      "peak_memory_bytes": 1150976,
+      "diff": "--- a/src/unique.sh\n+++ b/src/unique.sh\n@@ -1 +1,8 @@\n-pending implementation\n+sep='\n+'\n+seen=\"$sep\"\n+while IFS= read -r word || [ -n \"$word\" ]; do\n+    case \"$seen\" in *\"$sep$word$sep\"*) continue;; esac\n+    printf '%s\\n' \"$word\"\n+    seen=\"$seen$word$sep\"\n+done\n"
+    },
+    {
+      "branch": "awk",
+      "cpu_us": 493804,
+      "wall_us": 597813,
+      "peak_memory_bytes": 1433600,
+      "diff": "--- a/src/unique.sh\n+++ b/src/unique.sh\n@@ -1 +1 @@\n-pending implementation\n+awk '!seen[$0]++'\n"
+    }
+  ],
+  "selected": {
+    "changed_paths": 1,
+    "cleaned": true,
+    "selected": "awk",
+    "session": "a93962ae2954cbbd03af76968d4cc9e1"
+  }
+}

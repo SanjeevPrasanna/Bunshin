@@ -1,0 +1,581 @@
+{
+  "metadata": {
+    "kernel": "6.1.0-59-amd64",
+    "architecture": "x86_64",
+    "logical_cpus": 2,
+    "payload_mib": 4,
+    "rounds": 2,
+    "btrfs": "btrfs-progs v6.2",
+    "bubblewrap": "bubblewrap 0.8.0",
+    "podman": "podman version 4.3.1",
+    "scope": "local persistent MCP clients; cold image import excluded"
+  },
+  "median": [
+    {
+      "method": "bunshin",
+      "parallel": 1,
+      "create_ms": 642.9241549999999,
+      "execute_batch_ms": 3431.3324515000004,
+      "jobs_per_s": 0.29849903362899366,
+      "cleanup_ms": 303.269442
+    },
+    {
+      "method": "bunshin",
+      "parallel": 2,
+      "create_ms": 558.8637275,
+      "execute_batch_ms": 4201.980418,
+      "jobs_per_s": 0.47876400983752987,
+      "cleanup_ms": 303.81705
+    },
+    {
+      "method": "bunshin",
+      "parallel": 4,
+      "create_ms": 521.0991385,
+      "execute_batch_ms": 8255.568786,
+      "jobs_per_s": 0.48461882563067893,
+      "cleanup_ms": 339.97731899999997
+    },
+    {
+      "method": "copy",
+      "parallel": 1,
+      "create_ms": 1238.7259015,
+      "execute_batch_ms": 2465.005809,
+      "jobs_per_s": 0.40755189232721023,
+      "cleanup_ms": 151.11167
+    },
+    {
+      "method": "copy",
+      "parallel": 2,
+      "create_ms": 1225.7783785000001,
+      "execute_batch_ms": 2378.3832789999997,
+      "jobs_per_s": 0.8409216547092373,
+      "cleanup_ms": 126.4650675
+    },
+    {
+      "method": "copy",
+      "parallel": 4,
+      "create_ms": 2681.3010244999996,
+      "execute_batch_ms": 5229.728725,
+      "jobs_per_s": 0.7652731491175252,
+      "cleanup_ms": 226.56592899999998
+    },
+    {
+      "method": "podman",
+      "parallel": 1,
+      "create_ms": 6447.612901,
+      "execute_batch_ms": 12578.017349,
+      "jobs_per_s": 0.0835578266604414,
+      "cleanup_ms": 7847.7094605
+    },
+    {
+      "method": "podman",
+      "parallel": 2,
+      "create_ms": 5720.3217564999995,
+      "execute_batch_ms": 11858.1031845,
+      "jobs_per_s": 0.1690503047935756,
+      "cleanup_ms": 5667.208255
+    },
+    {
+      "method": "podman",
+      "parallel": 4,
+      "create_ms": 11502.1039565,
+      "execute_batch_ms": 28127.754294500002,
+      "jobs_per_s": 0.14223359303665986,
+      "cleanup_ms": 10224.6836325
+    }
+  ],
+  "samples": [
+    {
+      "method": "podman",
+      "parallel": 4,
+      "environments": 4,
+      "create_ms": 11517.066229,
+      "execute_batch_ms": 27752.633278,
+      "jobs_per_s": 0.14413046718600467,
+      "cleanup_ms": 10529.634708,
+      "post_cleanup_sync_ms": 94.188637,
+      "idle_delta": {
+        "allocated_used_bytes": 299008,
+        "mem_available_bytes": 688128,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 491520,
+        "mem_available_bytes": 12812288,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "job_memory_peaks_bytes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round": 1
+    },
+    {
+      "method": "podman",
+      "parallel": 2,
+      "environments": 2,
+      "create_ms": 5617.115005,
+      "execute_batch_ms": 11289.079243,
+      "jobs_per_s": 0.17716236700527516,
+      "cleanup_ms": 4863.688102,
+      "post_cleanup_sync_ms": 136.964387,
+      "idle_delta": {
+        "allocated_used_bytes": 102400,
+        "mem_available_bytes": -4435968,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 135168,
+        "mem_available_bytes": -6791168,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "job_memory_peaks_bytes": [
+        null,
+        null
+      ],
+      "round": 1
+    },
+    {
+      "method": "bunshin",
+      "parallel": 4,
+      "environments": 4,
+      "create_ms": 679.717092,
+      "execute_batch_ms": 8372.60355,
+      "jobs_per_s": 0.4777486448644759,
+      "cleanup_ms": 240.03438,
+      "post_cleanup_sync_ms": 33.218033,
+      "idle_delta": {
+        "allocated_used_bytes": 196608,
+        "mem_available_bytes": 36864,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 1048576
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 229376,
+        "mem_available_bytes": 884736,
+        "worker_pss_bytes": 8192,
+        "worker_cgroup_bytes": 3743744
+      },
+      "job_memory_peaks_bytes": [
+        1372160,
+        2195456,
+        1241088,
+        1761280
+      ],
+      "round": 1
+    },
+    {
+      "method": "podman",
+      "parallel": 1,
+      "environments": 2,
+      "create_ms": 6834.850802,
+      "execute_batch_ms": 15348.546156,
+      "jobs_per_s": 0.06515275061469476,
+      "cleanup_ms": 10278.455411,
+      "post_cleanup_sync_ms": 232.029934,
+      "idle_delta": {
+        "allocated_used_bytes": 106496,
+        "mem_available_bytes": -12550144,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": -110592
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": -73728,
+        "mem_available_bytes": -13565952,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": -118784
+      },
+      "job_memory_peaks_bytes": [
+        null
+      ],
+      "round": 1
+    },
+    {
+      "method": "bunshin",
+      "parallel": 2,
+      "environments": 2,
+      "create_ms": 754.524669,
+      "execute_batch_ms": 4523.209174,
+      "jobs_per_s": 0.44216394225061767,
+      "cleanup_ms": 202.112169,
+      "post_cleanup_sync_ms": 33.287801,
+      "idle_delta": {
+        "allocated_used_bytes": 131072,
+        "mem_available_bytes": -278528,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 724992
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 163840,
+        "mem_available_bytes": -839680,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 3186688
+      },
+      "job_memory_peaks_bytes": [
+        3067904,
+        1417216
+      ],
+      "round": 1
+    },
+    {
+      "method": "copy",
+      "parallel": 4,
+      "environments": 4,
+      "create_ms": 2858.826045,
+      "execute_batch_ms": 5351.531812,
+      "jobs_per_s": 0.7474495416491042,
+      "cleanup_ms": 223.508893,
+      "post_cleanup_sync_ms": 80.552193,
+      "idle_delta": {
+        "allocated_used_bytes": 16744448,
+        "mem_available_bytes": 1900544,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 16744448,
+        "mem_available_bytes": 1953792,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": -32768
+      },
+      "job_memory_peaks_bytes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round": 1
+    },
+    {
+      "method": "copy",
+      "parallel": 1,
+      "environments": 2,
+      "create_ms": 1086.238629,
+      "execute_batch_ms": 2297.883575,
+      "jobs_per_s": 0.4351830575228338,
+      "cleanup_ms": 114.98045,
+      "post_cleanup_sync_ms": 54.780215,
+      "idle_delta": {
+        "allocated_used_bytes": 8454144,
+        "mem_available_bytes": 8359936,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 8454144,
+        "mem_available_bytes": 8179712,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "job_memory_peaks_bytes": [
+        null
+      ],
+      "round": 1
+    },
+    {
+      "method": "bunshin",
+      "parallel": 1,
+      "environments": 2,
+      "create_ms": 289.054979,
+      "execute_batch_ms": 2903.360782,
+      "jobs_per_s": 0.34442843142323604,
+      "cleanup_ms": 389.355299,
+      "post_cleanup_sync_ms": 63.466563,
+      "idle_delta": {
+        "allocated_used_bytes": 131072,
+        "mem_available_bytes": -61440,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 724992
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 163840,
+        "mem_available_bytes": 1687552,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 2981888
+      },
+      "job_memory_peaks_bytes": [
+        2961408
+      ],
+      "round": 1
+    },
+    {
+      "method": "copy",
+      "parallel": 2,
+      "environments": 2,
+      "create_ms": 1135.314388,
+      "execute_batch_ms": 2368.576675,
+      "jobs_per_s": 0.844388961991277,
+      "cleanup_ms": 129.829329,
+      "post_cleanup_sync_ms": 73.595363,
+      "idle_delta": {
+        "allocated_used_bytes": 8454144,
+        "mem_available_bytes": 7983104,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 8454144,
+        "mem_available_bytes": 8167424,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "job_memory_peaks_bytes": [
+        null,
+        null
+      ],
+      "round": 1
+    },
+    {
+      "method": "podman",
+      "parallel": 2,
+      "environments": 2,
+      "create_ms": 5823.528508,
+      "execute_batch_ms": 12427.127126,
+      "jobs_per_s": 0.16093824258187606,
+      "cleanup_ms": 6470.728408,
+      "post_cleanup_sync_ms": 142.645854,
+      "idle_delta": {
+        "allocated_used_bytes": 114688,
+        "mem_available_bytes": 12984320,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 0,
+        "mem_available_bytes": -4268032,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": -8192
+      },
+      "job_memory_peaks_bytes": [
+        null,
+        null
+      ],
+      "round": 2
+    },
+    {
+      "method": "bunshin",
+      "parallel": 1,
+      "environments": 2,
+      "create_ms": 996.793331,
+      "execute_batch_ms": 3959.304121,
+      "jobs_per_s": 0.2525696358347513,
+      "cleanup_ms": 217.183585,
+      "post_cleanup_sync_ms": 33.819874,
+      "idle_delta": {
+        "allocated_used_bytes": 131072,
+        "mem_available_bytes": 290816,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 729088
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 163840,
+        "mem_available_bytes": 20480,
+        "worker_pss_bytes": -1024,
+        "worker_cgroup_bytes": 2994176
+      },
+      "job_memory_peaks_bytes": [
+        3137536
+      ],
+      "round": 2
+    },
+    {
+      "method": "copy",
+      "parallel": 4,
+      "environments": 4,
+      "create_ms": 2503.776004,
+      "execute_batch_ms": 5107.925638,
+      "jobs_per_s": 0.7830967565859462,
+      "cleanup_ms": 229.622965,
+      "post_cleanup_sync_ms": 150.821449,
+      "idle_delta": {
+        "allocated_used_bytes": 16908288,
+        "mem_available_bytes": -3645440,
+        "worker_pss_bytes": 1024,
+        "worker_cgroup_bytes": -4096
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 16908288,
+        "mem_available_bytes": -3915776,
+        "worker_pss_bytes": 1024,
+        "worker_cgroup_bytes": -28672
+      },
+      "job_memory_peaks_bytes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round": 2
+    },
+    {
+      "method": "copy",
+      "parallel": 1,
+      "environments": 2,
+      "create_ms": 1391.213174,
+      "execute_batch_ms": 2632.128043,
+      "jobs_per_s": 0.3799207271315866,
+      "cleanup_ms": 187.24289,
+      "post_cleanup_sync_ms": 46.165256,
+      "idle_delta": {
+        "allocated_used_bytes": 8323072,
+        "mem_available_bytes": 5427200,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 8323072,
+        "mem_available_bytes": 5099520,
+        "worker_pss_bytes": -1024,
+        "worker_cgroup_bytes": 0
+      },
+      "job_memory_peaks_bytes": [
+        null
+      ],
+      "round": 2
+    },
+    {
+      "method": "podman",
+      "parallel": 1,
+      "environments": 2,
+      "create_ms": 6060.375,
+      "execute_batch_ms": 9807.488542,
+      "jobs_per_s": 0.10196290270618805,
+      "cleanup_ms": 5416.96351,
+      "post_cleanup_sync_ms": 88.5637,
+      "idle_delta": {
+        "allocated_used_bytes": 147456,
+        "mem_available_bytes": -4136960,
+        "worker_pss_bytes": 1024,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 159744,
+        "mem_available_bytes": 23003136,
+        "worker_pss_bytes": 1024,
+        "worker_cgroup_bytes": -8192
+      },
+      "job_memory_peaks_bytes": [
+        null
+      ],
+      "round": 2
+    },
+    {
+      "method": "copy",
+      "parallel": 2,
+      "environments": 2,
+      "create_ms": 1316.242369,
+      "execute_batch_ms": 2388.189883,
+      "jobs_per_s": 0.8374543474271975,
+      "cleanup_ms": 123.100806,
+      "post_cleanup_sync_ms": 72.634365,
+      "idle_delta": {
+        "allocated_used_bytes": 8454144,
+        "mem_available_bytes": -602112,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 8454144,
+        "mem_available_bytes": -622592,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 0
+      },
+      "job_memory_peaks_bytes": [
+        null,
+        null
+      ],
+      "round": 2
+    },
+    {
+      "method": "bunshin",
+      "parallel": 4,
+      "environments": 4,
+      "create_ms": 362.481185,
+      "execute_batch_ms": 8138.534022,
+      "jobs_per_s": 0.49148900639688203,
+      "cleanup_ms": 439.920258,
+      "post_cleanup_sync_ms": 42.138537,
+      "idle_delta": {
+        "allocated_used_bytes": 196608,
+        "mem_available_bytes": 122880,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 1032192
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 229376,
+        "mem_available_bytes": -2404352,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": 3760128
+      },
+      "job_memory_peaks_bytes": [
+        2338816,
+        2220032,
+        1236992,
+        1265664
+      ],
+      "round": 2
+    },
+    {
+      "method": "podman",
+      "parallel": 4,
+      "environments": 4,
+      "create_ms": 11487.141684,
+      "execute_batch_ms": 28502.875311,
+      "jobs_per_s": 0.14033671888731505,
+      "cleanup_ms": 9919.732557,
+      "post_cleanup_sync_ms": 132.395906,
+      "idle_delta": {
+        "allocated_used_bytes": 225280,
+        "mem_available_bytes": -16621568,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": -114688
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 114688,
+        "mem_available_bytes": -10272768,
+        "worker_pss_bytes": 0,
+        "worker_cgroup_bytes": -122880
+      },
+      "job_memory_peaks_bytes": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "round": 2
+    },
+    {
+      "method": "bunshin",
+      "parallel": 2,
+      "environments": 2,
+      "create_ms": 363.202786,
+      "execute_batch_ms": 3880.751662,
+      "jobs_per_s": 0.515364077424442,
+      "cleanup_ms": 405.521931,
+      "post_cleanup_sync_ms": 49.501523,
+      "idle_delta": {
+        "allocated_used_bytes": 131072,
+        "mem_available_bytes": 557056,
+        "worker_pss_bytes": 4096,
+        "worker_cgroup_bytes": 745472
+      },
+      "after_jobs_delta": {
+        "allocated_used_bytes": 163840,
+        "mem_available_bytes": 2211840,
+        "worker_pss_bytes": 4096,
+        "worker_cgroup_bytes": 3203072
+      },
+      "job_memory_peaks_bytes": [
+        2437120,
+        1802240
+      ],
+      "round": 2
+    }
+  ]
+}

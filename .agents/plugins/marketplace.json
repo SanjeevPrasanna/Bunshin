@@ -1,0 +1,10 @@
+{
+  "name": "bunshin-local",
+  "interface": {"displayName": "Bunshin"},
+  "plugins": [{
+    "name":"bunshin",
+    "source":{"source":"local","path":"./plugins/bunshin"},
+    "policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category":"Developer Tools"
+  }]
+}

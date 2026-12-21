@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+config="${XDG_CONFIG_HOME:-$HOME/.config}/bunshin/ssh-target"
+if [ -f "$config" ]; then
+    IFS= read -r target < "$config"
+    case "$target" in ''|-*|*[!a-zA-Z0-9._-]*) echo "expected one SSH host alias in $config" >&2; exit 2;; esac
+    exec ssh -T -o BatchMode=yes -o ForwardAgent=no -o ClearAllForwardings=yes -o ForwardX11=no -- "$target" 'exec "$HOME/.local/bin/bunshin" connect'
+fi
+exec "$HOME/.local/bin/bunshin" connect

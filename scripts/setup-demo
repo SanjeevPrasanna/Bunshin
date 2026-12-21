@@ -1,0 +1,40 @@
+#!/bin/sh
+# Run as the worker account on a scratch worker, after installing the binary.
+set -eu
+[ "$#" -eq 1 ] || { echo 'usage: setup-demo NEW-DIRECTORY-ON-BTRFS' >&2; exit 2; }
+here=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+cfg="$HOME/.config/bunshin/worker.json"
+unit="$HOME/.config/systemd/user/bunshin.service"
+[ ! -e "$cfg" ] && [ ! -e "$unit" ] || { echo 'worker configuration already exists' >&2; exit 1; }
+umask 077
+mkdir "$1"
+base=$(cd "$1" && pwd -P)
+btrfs subvolume create "$base/project"
+btrfs subvolume create "$base/rootfs"
+mkdir "$base/state" "$base/project/src" "$base/project/deps"
+mkdir -p "$base/rootfs/bin" "$base/rootfs/proc" "$base/rootfs/dev" "$base/rootfs/tmp" "$base/rootfs/work"
+cp "$(command -v busybox)" "$base/rootfs/bin/busybox"
+chmod 755 "$base/rootfs" "$base/rootfs/bin" "$base/rootfs/proc" "$base/rootfs/dev" "$base/rootfs/tmp" "$base/rootfs/work" "$base/rootfs/bin/busybox" "$base/project" "$base/project/src" "$base/project/deps"
+for cmd in sh awk sort uniq cat tr cmp wc head dd test ls printf sleep true false mkdir rm chmod ln env touch pwd sed grep seq yes readlink; do
+    ln -s busybox "$base/rootfs/bin/$cmd"
+done
+printf '%s\n' 'pending implementation' > "$base/project/src/unique.sh"
+printf '%s\n' 'uncommitted seed' > "$base/project/deps/seed"
+printf '%s\n' 'outside projection' > "$base/project/hidden"
+touch "$base/bunshin-demo"
+mgr=$(systemctl --user show --property=ControlGroup --value -- -.slice)
+mkdir -p "$(dirname "$cfg")" "$(dirname "$unit")"
+python3 - "$base" "$mgr" "$cfg" <<'PY'
+import json,sys
+from pathlib import Path
+root=Path(sys.argv[1])
+config={k:str(root/v) for k,v in [('project','project'),('state','state'),('rootfs','rootfs')]}
+config.update(cgroup='/sys/fs/cgroup'+sys.argv[2]+'/app.slice/bunshin.service',
+              inputs=['src','deps'],publish=['src'],slots=4,memory_mib=96,cpu_percent=100,
+              pids=48,timeout_s=60,ttl_s=600,max_sessions=4)
+with open(sys.argv[3],'x') as f:
+    json.dump(config,f,indent=2)
+PY
+install -m 644 "$here/deploy/bunshin.service" "$unit"
+systemctl --user daemon-reload
+systemctl --user enable --now bunshin.service

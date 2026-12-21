@@ -1,0 +1,7 @@
+{
+  "name": "bunshin",
+  "version":"0.1.0",
+  "description":"Compare tested implementations in isolated Linux workspaces and publish a selected winner.",
+  "skills":"./skills/",
+  "mcpServers":"./.mcp.json"
+}

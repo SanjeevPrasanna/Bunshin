@@ -1,0 +1,15 @@
+[Unit]
+Description=Bunshin worker
+
+[Service]
+ExecStart=%h/.local/bin/bunshin daemon %h/.config/bunshin/worker.json
+Delegate=cpu memory pids
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+TimeoutStopSec=10
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
