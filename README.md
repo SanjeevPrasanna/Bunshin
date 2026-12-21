@@ -1,5 +1,17 @@
 # Bunshin
 
+> v2 development is underway on the local `v2` branch. See [`progress.md`](progress.md) for the checklist and current status. The Python MCP/Docker path is available on macOS with Docker Desktop; the Firecracker backend requires a Linux host with `/dev/kvm`.
+
+For the cross-agent Mac SDK setup, see [`sdk/python/README.md`](sdk/python/README.md). Firecracker design and current constraints are in [`docs/v2-design.md`](docs/v2-design.md); the active security status is in [`docs/threat-model.md`](docs/threat-model.md).
+
+The v2 latency runner is [`benchmarks/v2.py`](benchmarks/v2.py). It records raw create, exec, snapshot, and fork timings as JSON. On a Mac, run its Docker baseline after starting Docker Desktop:
+
+```sh
+python3 benchmarks/v2.py --backend docker --image python:3.12-slim --iterations 10 --output benchmarks/v2-docker.json
+```
+
+Firecracker measurements require a Linux/KVM host and prepared guest kernel and disk. Configure `BUNSHIN_KERNEL` and the jailer environment documented in the SDK guide, then run the same runner with `--backend firecracker --image /absolute/path/to/guest.ext4`. The runner reports unsupported snapshot/fork operations for Docker; it does not measure memory, disk allocation, density, or task success rate.
+
 Bunshin is a Linux worker for running and comparing alternative implementations against one frozen project state. It creates copy-on-write Btrfs branches, runs commands inside bubblewrap with cgroup v2 resource limits, and can publish one reviewed branch back into configured project paths.
 
 The worker exposes the workflow as eight MCP tools over a private Unix socket. A small stdio bridge supports local MCP clients and SSH clients. The worker is written in Rust; the client helpers and demo are Python and POSIX shell.

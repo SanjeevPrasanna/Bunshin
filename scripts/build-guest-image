@@ -1,0 +1,49 @@
+#!/bin/sh
+set -eu
+
+if [ "$(id -u)" -ne 0 ]; then
+  echo "Run this builder as root on Linux (it mounts an ext4 image)." >&2
+  exit 1
+fi
+if [ "$(uname -s)" != Linux ]; then
+  echo "Guest ext4 image creation requires Linux." >&2
+  exit 1
+fi
+
+repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+image=${1:-"$repo/bunshin-guest.ext4"}
+size=${2:-8G}
+agent=${BUNSHIN_GUEST_AGENT:-"$repo/target/x86_64-unknown-linux-musl/release/bunshin-guest"}
+dockerfile=${BUNSHIN_GUEST_DOCKERFILE:-"$repo/images/Dockerfile.guest"}
+tmp=$(mktemp -d)
+mounted=0
+container=
+image_tag="bunshin-guest-base-$$"
+cleanup() {
+  if [ "$mounted" = 1 ]; then umount "$tmp/root" || true; fi
+  if [ -n "$container" ]; then docker rm -f "$container" >/dev/null 2>&1 || true; fi
+  docker image rm "$image_tag" >/dev/null 2>&1 || true
+  rm -rf "$tmp"
+}
+trap cleanup EXIT HUP INT TERM
+
+test -x "$agent" || { echo "Build the static guest agent first: cargo build --release --locked --features guest-agent --bin bunshin-guest --target x86_64-unknown-linux-musl" >&2; exit 1; }
+test ! -e "$image" && test ! -L "$image" || { echo "Refusing to overwrite existing guest image: $image" >&2; exit 1; }
+mkdir -p "$(dirname -- "$image")" "$tmp/root"
+docker build --platform linux/amd64 -f "$dockerfile" -t "$image_tag" "$repo"
+container=$(docker create "$image_tag")
+docker export "$container" -o "$tmp/rootfs.tar"
+truncate -s "$size" "$tmp/rootfs.ext4"
+mkfs.ext4 -F "$tmp/rootfs.ext4" >/dev/null
+mount -o loop "$tmp/rootfs.ext4" "$tmp/root"
+mounted=1
+tar -xf "$tmp/rootfs.tar" -C "$tmp/root"
+install -m 0755 "$agent" "$tmp/root/sbin/bunshin-init"
+ln -sf bunshin-init "$tmp/root/sbin/init"
+mkdir -p "$tmp/root/work" "$tmp/root/proc" "$tmp/root/sys" "$tmp/root/dev" "$tmp/root/tmp" "$tmp/root/home/bunshin"
+chmod 1777 "$tmp/root/tmp" "$tmp/root/work"
+sync
+umount "$tmp/root"
+mounted=0
+mv "$tmp/rootfs.ext4" "$image"
+echo "Created guest disk: $image"

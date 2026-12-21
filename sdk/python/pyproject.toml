@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bunshin-sandbox"
+version = "0.2.0.dev0"
+description = "Backend-neutral sandbox interface and Docker fallback for Bunshin"
+requires-python = ">=3.10"
+
+[project.scripts]
+bunshin-mcp = "bunshin.mcp:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
